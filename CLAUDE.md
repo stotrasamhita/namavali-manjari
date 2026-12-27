@@ -3,7 +3,7 @@
 Working notes for Claude on this repo. The repo is one book in the StotraSamhita
 family; sibling clones live next to it in `/data1/karthik_data/StotraSamhita/`
 (`stotra-sangrahah`, `puja-vidhanam`, `RamayanaRatnakara`, `vedamantra-book`,
-`proofreader`, `stotrasamhita.github.io`, …). What the book is and how it builds:
+`lipi-drishti` (it holds the proofreader), `stotrasamhita.github.io`, …). What the book is and how it builds:
 `README.md`.
 
 ## The goal
@@ -34,8 +34,8 @@ source to follow between variant readings. Present choices, don't pick.
 
 ## What Step 1 found (details in the CSV)
 
-How pairs were found: `proofreader/corpus-checks/namastotra.py NAMAVALI STOTRA`,
-run for every nāmāvali against every candidate stotra (2,352 runs), best match
+How pairs were found: `corpus-checks/namastotra.py NAMAVALI STOTRA`
+(in lipi-drishti's `proofreader/`), run for every nāmāvali against every candidate stotra (2,352 runs), best match
 kept. Match = share of names found in the stotra. Divyasthānīya lists score low
 (40–53%) because each name is place + name; their pairings are still certain.
 
@@ -139,12 +139,15 @@ exactly the non-mechanical calls to flag.
 
 ## Tools
 
-- `../proofreader/corpus-checks/namastotra.py NAMAVALI.tex STOTRAM.tex [OUT.tsv]`:
+The proofreader is the `proofreader/` folder of the sibling `lipi-drishti` clone
+(moved there from its own repo in December 2026); its paths below start there.
+
+- `lipi-drishti/proofreader/corpus-checks/namastotra.py NAMAVALI.tex STOTRAM.tex [OUT.tsv]`:
   checks a nāmāvali name by name against its stotra (stem search in the stotra's
   letter stream; out-of-order and nearest-match reporting). The pairing tool for
   Step 1 and the check for Step 2.
-- `../proofreader/proof.py check FILE` (word and metre flags against the gold
-  corpus); `../proofreader/corpus-checks/METHODS.md` describes every check.
+- `lipi-drishti/proofreader/proof.py check FILE` (word and metre flags against the gold
+  corpus); `lipi-drishti/proofreader/corpus-checks/METHODS.md` describes every check.
   Save any new check there with a METHODS.md entry.
 - Phase D review page (name-level decisions, DB collection `decisions`):
   https://claude.ai/artifact/KFJ5atKx2hN4Phk8QdrDdw. Use the same review-page
@@ -168,4 +171,4 @@ exactly the non-mechanical calls to flag.
 - Never send the editor's email address to any service.
 - Avoid `pkill -f` / `pgrep -f`, and `rm -rf` on paths built from variables.
 - The scratchpad can be wiped by a reboot: keep anything that must survive
-  (round files, builders) under `../proofreader/review/` (git-ignored) or here.
+  (round files, builders) under `lipi-drishti/proofreader/review/` (git-ignored) or here.
